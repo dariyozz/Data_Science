@@ -1,0 +1,48 @@
+1. MISSING VALUES
+    - ako se MCAR i se malku podatoci togas ili briseme cela redica ili df.dropna pravime
+    - ako falat preeemnogu podatoci primer povekje od 70% i kolonata ne ni e vazhna, togas drop na cela kolona
+    - ako ima skewness na levo ili desno za contin data togas imputirame so median
+    - ako e normalna raspredelba bez outliers togas imputirame so mean
+    - koga imame visoka zavisnost i ni falat numericki imputirame so KNN, ako imame izmesani i numericki i kategoriski
+      togas imputirame so MICE
+    - ako ni falat kategoriski imputirame so most_frequent ili ako premnogu falat togas dodavame uste edna kategorija primer unknown i sekade kade sto fali ja stavame kategorijata unknown za da ne vneseme mnogu greski
+    
+    ****ZA DATUMI:
+   ✅ If MCAR (completely random missing dates) → You can drop those rows if few are missing (df.dropna()).
+   1️⃣ If dates are missing and are crucial impute them → Fill using ffill, bfill, or interpolation.
+   2️⃣ Do NOT use raw date values → Extract year, month, weekday, weekend, hour, etc.
+   3️⃣ For ML models (Linear Regression, XGBoost, etc.) → Encode time features cyclically using sin/cos.(ova valjda go nema?)
+   4️⃣ For Time Series (Forecasting models like ARIMA, LSTMs, Prophet, etc.) → Keep the date & use lags, moving averages, rolling    features.
+
+
+2. Ako kolonata sto ja predviduvame e kontinualna/numericka:
+    -Koristime linearna regresija ako target kolonata i ostanatite promenlivi se linearno zavisi, a ostanatite promenlivi          megju sebe nemaat ogromna zavisnost, proveruvame r2 score i ako ne e dobar mozeme da probame so polinomna, ako polinomnata ima overfitting i doaga do negativni vrednosti r2 score koga imame pogolem stepen na polinomi togas koristime lasso ili ridge regularizacija
+    -Ako imame komplicirani vrski i se nelienarni i mnogu zavisni, togas koristime Decision Trees / Random Forests (like Random Forest or Gradient Boosting) 
+
+---->  Final Check: How to Choose?
+*Start with Linear Regression → Check R² score & residuals.
+*If it's not accurate, try Polynomial Regression or Regularization.
+*If the data is highly nonlinear, use Random Forests or Gradient Boosting.
+
+3.Ako kolonata sto ja predviduvame e kategoriska:
+    -1. Binary Classification (Two Categories, e.g., Yes/No, 0/1, Pass/Fail)
+    ✅ Best Models:
+
+       -Logistic Regression → Works well for simple problems where data is linearly separable.
+       -Decision Tree Classifier → Handles nonlinear relationships.
+       -Random Forest Classifier → More robust than a single decision tree.
+       -Gradient Boosting (XGBoost, LightGBM, CatBoost) → High accuracy for complex data.
+
+    -2. Multiclass Classification (More than Two Categories, e.g., Dog/Cat/Bird)
+    ✅ Best Models:
+
+       -Decision Tree Classifier → Good for interpretable models.
+       -Random Forest Classifier → Handles multiclass problems well.
+       -Gradient Boosting (XGBoost, LightGBM, CatBoost) → High performance on structured data.
+       -Neural Networks (MLPClassifier in Sklearn, TensorFlow, PyTorch) → Good for high-dimensional data.
+       -K-Nearest Neighbors (KNN) → Simple and effective for small datasets.
+
+---->  Final Check: How to Choose?
+*Start simple (Logistic Regression for binary, Decision Tree for multiclass).
+Check model performance using accuracy, precision, recall, F1-score.
+If accuracy is low, try advanced models like Random Forest, XGBoost, or Neural Networks.
